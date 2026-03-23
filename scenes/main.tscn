@@ -1,0 +1,173 @@
+[gd_scene load_steps=6 format=3 uid="uid://main_scene"]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://player_scene" path="res://scenes/player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1280, 40)
+
+[sub_resource type="StandardMaterial2D" id="PlatformMaterial"]
+albedo_color = Color(0.4, 0.4, 0.4, 1)
+
+[sub_resource type="StandardMaterial2D" id="HealthBarFill"]
+albedo_color = Color(0.2, 0.8, 0.3, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.9, 0.7, 0.4, 1)
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="Platforms"]
+position = Vector2(640, 700)
+
+[node name="Polygon2D" type="Polygon2D" parent="Platforms/Ground"]
+position = Vector2(-640, -20)
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 40, 0, 40)
+material = SubResource("PlatformMaterial")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Platform1" type="StaticBody2D" parent="Platforms"]
+position = Vector2(250, 550)
+
+[node name="Polygon2D" type="Polygon2D" parent="Platforms/Platform1"]
+position = Vector2(-100, -15)
+polygon = PackedVector2Array(0, 0, 200, 0, 200, 30, 0, 30)
+material = SubResource("PlatformMaterial")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform1"]
+shape = SubResource("RectangleShape2D_ground")
+scale = Vector2(0.156, 0.75)
+
+[node name="Platform2" type="StaticBody2D" parent="Platforms"]
+position = Vector2(550, 450)
+
+[node name="Polygon2D" type="Polygon2D" parent="Platforms/Platform2"]
+position = Vector2(-80, -15)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 30, 0, 30)
+material = SubResource("PlatformMaterial")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform2"]
+shape = SubResource("RectangleShape2D_ground")
+scale = Vector2(0.125, 0.75)
+
+[node name="Platform3" type="StaticBody2D" parent="Platforms"]
+position = Vector2(850, 350)
+
+[node name="Polygon2D" type="Polygon2D" parent="Platforms/Platform3"]
+position = Vector2(-100, -15)
+polygon = PackedVector2Array(0, 0, 200, 0, 200, 30, 0, 30)
+material = SubResource("PlatformMaterial")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform3"]
+shape = SubResource("RectangleShape2D_ground")
+scale = Vector2(0.156, 0.75)
+
+[node name="Platform4" type="StaticBody2D" parent="Platforms"]
+position = Vector2(1100, 500)
+
+[node name="Polygon2D" type="Polygon2D" parent="Platforms/Platform4"]
+position = Vector2(-60, -15)
+polygon = PackedVector2Array(0, 0, 120, 0, 120, 30, 0, 30)
+material = SubResource("PlatformMaterial")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform4"]
+shape = SubResource("RectangleShape2D_ground")
+scale = Vector2(0.094, 0.75)
+
+[node name="Platform5" type="StaticBody2D" parent="Platforms"]
+position = Vector2(400, 250)
+
+[node name="Polygon2D" type="Polygon2D" parent="Platforms/Platform5"]
+position = Vector2(-80, -15)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 30, 0, 30)
+material = SubResource("PlatformMaterial")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform5"]
+shape = SubResource("RectangleShape2D_ground")
+scale = Vector2(0.125, 0.75)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(100, 500)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LevelLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "关卡 1"
+
+[node name="BiomeLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 55.0
+offset_right = 250.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "炽热沙漠"
+
+[node name="HPLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 150.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "HP: 100/100"
+
+[node name="LevelInfo" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 125.0
+offset_right = 200.0
+offset_bottom = 155.0
+theme_override_colors/font_color = Color(0.9, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "等级: 1"
+
+[node name="Instructions" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "A/D 移动 | 空格 跳跃 | 击败敌人升级"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -30.0
+offset_right = 200.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_font_sizes/font_size = 36
+text = "下一关: 繁茂雨林"
+horizontal_alignment = 1
+visible = false
+
+[node name="EnemyContainer" type="Node2D" parent="."]
